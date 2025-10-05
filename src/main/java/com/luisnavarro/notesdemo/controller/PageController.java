@@ -40,6 +40,6 @@ public class PageController {
     @GetMapping("/delete-note")
     public String showDeleteNotePage() {
         // Simplemente muestra la página con el formulario JS
-        return "delete_note"; // Devuelve delete_note.html [cite: 157, 160]
+        return "delete_note"; // Devuelve delete_note.html
     }
 }

@@ -51,11 +51,16 @@ public String createNote(Note note) {
 // ...
     @GetMapping("/{id}")
     public Note getNoteById(@PathVariable Long id) {
-        return noteRepository.findById(id).orElseThrow();
+        return noteRepository.findById(id)
+            .orElseThrow(() -> new RuntimeException("Note not found with id: " + id));
     }
-
     @DeleteMapping("/{id}")
-    public void deleteNoteById(@PathVariable Long id) {
+    public ResponseEntity<Void> deleteNoteById(@PathVariable Long id) {
+        if (!noteRepository.existsById(id)) {
+            return ResponseEntity.notFound().build();
+        }
         noteRepository.deleteById(id);
+        return ResponseEntity.noContent().build();
     }
+}   }
 }
