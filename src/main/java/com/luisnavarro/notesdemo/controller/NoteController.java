@@ -5,6 +5,7 @@ package com.luisnavarro.notesdemo.controller;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -41,18 +42,19 @@ public class NoteController {
 public String createNote(Note note) { 
     noteRepository.save(note);
     // Redirige al usuario a la lista de notas después de guardar
-    return "Nota creada con éxito";
        //return "redirect:/list_notes";
-
+    // return "Nota creada con éxito";
+       return "redirect:/list-notes";
 }
 
 // Nota: El resto de endpoints REST (@GetMapping("/{id}"), @DeleteMapping, etc.) 
 // deben permanecer como estaban, preferiblemente con el manejo de errores mejorado.
 // ...
     @GetMapping("/{id}")
-    public Note getNoteById(@PathVariable Long id) {
+    public ResponseEntity<Note> getNoteById(@PathVariable Long id) {
         return noteRepository.findById(id)
-            .orElseThrow(() -> new RuntimeException("Note not found with id: " + id));
+            .map(ResponseEntity::ok)
+            .orElseGet(() -> ResponseEntity.notFound().build());
     }
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteNoteById(@PathVariable Long id) {
@@ -62,5 +64,4 @@ public String createNote(Note note) {
         noteRepository.deleteById(id);
         return ResponseEntity.noContent().build();
     }
-}   }
-}
+}   
