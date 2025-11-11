@@ -12,16 +12,32 @@
                 <th>ID</th>
                 <th>Título</th>
                 <th>Contenido</th>
+                <th>createdAt</th>
+                <th>Ultima modificacion</th>
+                <th>Editar</th>
+                <th>Borrar</th>
             </tr>
         </thead>
         <tbody>
-            <tr th:each="note: ${notes}"> 
-                <td th:text="${note.id}"></td>
-                <td th:text="${note.title}"></td>
-                <td th:text="${note.content}"></td>
+            <tr th:each="note : ${notes}"> 
+                <td th:text="${note.id}">ID</td>
+                <td th:text="${note.title}">Título</td>
+                <td th:text="${note.content}">Contenido</td>
+                <td th:text="${note.createdAt}">Fecha</td>
+                <td th:text="${note.updatedDate}">Ultima modificacopm</td>
+                <td>
+                    <a th:href="@{/edit-note/{id}(id=${note.id})}" class="btn btn-sm btn-primary">Editar</a>
+                </td>
+                <td>
+                    <a th:href="@{/notes/borrar-nota/{id}(id=${note.id})}" class="btn btn-sm btn-danger">Borrar</a>
+                </td>
             </tr>
         </tbody>
     </table>
+    <!--Para añadir el total de notas-->
+    <div style="margin-top: 12px; font-weight: bold;">
+    Total: <span th:text="${#lists.size(notes)}"></span> notas
+</div>
     <p><a th:href="@{/menu}">Volver al menú</a></p>
 </body>
 </html>
